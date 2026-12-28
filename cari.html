@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Artikel | Bang Sulaiman — PKLSUSU</title>
+<meta name="description" content="Website resmi Bang Sulaiman (bangsulaiman.github.io): portal PKLSUSU Kecamatan Pangkalan Susu, Langkat — layanan warga, wisata, kuliner, budaya, UMKM, tutorial AI dan Muse AI, serta lagu DJ Remix Melayu Langkat.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://bangsulaiman.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bang Sulaiman — PKLSUSU | Portal Pangkalan Susu & Tutorial AI">
+<meta property="og:description" content="Artikel dan panduan warga Pangkalan Susu, terhubung langsung ke blog PKLSUSU.">
+<meta property="og:url" content="https://bangsulaiman.github.io/">
+<meta name="theme-color" content="#0f6b3f">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Bang Sulaiman — PKLSUSU","alternateName":"PKLSUSU","url":"https://bangsulaiman.github.io/","inLanguage":"id-ID","publisher":{"@type":"Person","name":"Bang Sulaiman","sameAs":["https://pkl-susu.blogspot.com/","https://www.youtube.com/@pklsusu","https://facebook.com/sehatcantikindahalami"]},"potentialAction":{"@type":"SearchAction","target":"https://pkl-susu.blogspot.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9555233301770441" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Pangkalan Susu • Kabupaten Langkat • Sumatera Utara</span><span class="hide"><a href="https://pkl-susu.blogspot.com/">Blog PKLSUSU</a> &nbsp;•&nbsp; <a href="https://www.youtube.com/@pklsusu">YouTube PKLSUSU</a></span></div></div>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="./" aria-label="Beranda Bang Sulaiman PKLSUSU"><img class="logo-img" src="logo-bang-sulaiman.svg" alt="Logo Bang Sulaiman PKLSUSU" width="48" height="48"><span><strong>Bang Sulaiman</strong><small>PKLSUSU • Portal Pangkalan Susu & Tutorial AI</small></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-label="Buka menu">Menu</button>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="./">Beranda</a>
+      <a href="#artikel">Artikel Terbaru</a>
+      <a href="#video">Video YouTube</a>
+      <a href="kategori.html">Kategori</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+      <a class="cta" href="https://pkl-susu.blogspot.com/">Buka Blog PKLSUSU</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap"><article class="page-article"><h1>Cari Artikel Website Bang Sulaiman</h1><p>Ketik kata kunci, misalnya AI, lagu, nelayan, UMKM, atau Pangkalan Susu. Pencarian mencakup semua artikel website ini.</p><form class="search" id="form-cari"><input type="search" id="kata" placeholder="Ketik kata kunci…" aria-label="Kata kunci"><button type="submit">Cari</button></form><div id="hasil" style="margin-top:20px"></div></article></main>
+<script>
+var daftar=[];
+fetch('sitemap.xml').then(function(r){return r.text();}).then(function(x){
+ var doc=new DOMParser().parseFromString(x,'text/xml');
+ daftar=[].slice.call(doc.querySelectorAll('loc')).map(function(e){return e.textContent;}).filter(function(u){return u.indexOf('artikel-')>-1;});
+});
+function nama(u){return u.split('/').pop().replace('artikel-','').replace('.html','').replace(/-/g,' ');}
+document.getElementById('form-cari').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var k=document.getElementById('kata').value.toLowerCase().trim();
+ var hasil=daftar.filter(function(u){return nama(u).indexOf(k)>-1;});
+ var box=document.getElementById('hasil');
+ if(!k){box.innerHTML='';return;}
+ box.innerHTML='<p><strong>'+hasil.length+' artikel ditemukan</strong> untuk "'+k+'"</p>'+hasil.map(function(u){return '<p><a href="'+u+'">'+nama(u)+'</a></p>';}).join('');
+});
+</script>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><h3>PKLSUSU</h3><p>Portal informasi Kecamatan Pangkalan Susu, Kabupaten Langkat, Sumatera Utara.</p></div>
+      <div><h3>Jelajahi</h3><ul><li><a href="#artikel">Artikel Terbaru</a></li><li><a href="kategori.html">Kategori</a></li><li><a href="tentang.html">Tentang</a></li><li><a href="kontak.html">Kontak</a></li><li><a href="https://pkl-susu.blogspot.com/">Blog PKLSUSU</a></li></ul></div>
+      <div><h3>Karya Bang Sulaiman</h3><ul><li><a href="https://www.youtube.com/@pklsusu">YouTube PKLSUSU</a></li><li><a href="https://sulaimantutorial.blogspot.com/">Sulaiman Tutorial</a></li><li><a href="https://zoyalink.com/u/bang-sulaiman">Zoyalink</a></li><li><a href="privasi.html">Kebijakan Privasi</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="year">2026</span> Bang Sulaiman — PKLSUSU</span><span>Pangkalan Susu, Langkat</span></div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+<script src="assets/fitur.js" defer></script>
+</body>
+</html>
