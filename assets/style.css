@@ -189,3 +189,6 @@ html.dark .card h3 a,html.dark .brand,html.dark .nav a{color:#e6ede8}
 html.dark .card p,html.dark .brand small,html.dark .section-head p{color:#a9b8ae}
 html.dark .toc{background:#18211b;border-color:#2a362e}
 html.dark .dark-btn{background:#18211b;color:#e6ede8;border-color:#2a362e}
+.tts-box{margin:12px 0 16px;display:flex;gap:9px;flex-wrap:wrap}
+.tts-btn,.tts-stop{border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14.5px}
+.tts-btn{background:var(--green);color:#fff}.tts-stop{background:#c00;color:#fff}

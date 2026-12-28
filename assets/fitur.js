@@ -49,3 +49,23 @@ if(art){
  }
 }
 })();
+
+// Baca artikel dengan suara
+(function(){
+ var art=document.querySelector('.page-article'); if(!art||!window.speechSynthesis)return;
+ var box=document.createElement('div');box.className='tts-box';
+ box.innerHTML='<button type="button" class="tts-btn">🔊 Dengarkan Artikel</button> <button type="button" class="tts-stop" style="display:none">⏹ Berhenti</button>';
+ var h1=art.querySelector('h1'); if(h1)h1.after(box);
+ var btn=box.querySelector('.tts-btn'),stop=box.querySelector('.tts-stop');
+ btn.onclick=function(){
+  speechSynthesis.cancel();
+  var teks=[].slice.call(art.querySelectorAll('h1,h2,p')).map(function(e){return e.textContent;}).join('. ');
+  var u=new SpeechSynthesisUtterance(teks);u.lang='id-ID';u.rate=0.95;
+  var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('id')===0;})[0];
+  if(v)u.voice=v;
+  u.onend=u.onerror=function(){btn.textContent='🔊 Dengarkan Artikel';stop.style.display='none';};
+  speechSynthesis.speak(u);
+  btn.textContent='🔊 Sedang Membaca…';stop.style.display='';
+ };
+ stop.onclick=function(){speechSynthesis.cancel();btn.textContent='🔊 Dengarkan Artikel';stop.style.display='none';};
+})();
