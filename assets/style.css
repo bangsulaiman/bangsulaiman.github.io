@@ -171,3 +171,4 @@ footer{padding:32px 0 22px}
 .page-article h2{font-size:20px;margin:24px 0 8px}
 .page-article p{font-size:15.5px;margin-bottom:13px}
 @media(max-width:620px){.hero{padding:28px 0}.brand strong{font-size:18px}.logo-img{width:38px;height:38px}.page-article{padding:20px}}
+.logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff}
