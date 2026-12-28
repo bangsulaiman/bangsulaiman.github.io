@@ -62,3 +62,37 @@
     });
   }
 })();
+
+(function(){
+  // Video terbaru channel PKLSUSU tampil otomatis dari feed resmi YouTube.
+  var box=document.getElementById('latest-videos');
+  if(!box||!window.fetch)return;
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function vidId(item){
+    var m=String(item.link||'').match(/[?&]v=([\w-]{6,})/);
+    if(m)return m[1];
+    m=String(item.guid||'').match(/video:([\w-]{6,})/);
+    return m?m[1]:'';
+  }
+  function render(items){
+    var html='',count=0;
+    for(var i=0;i<items.length&&count<6;i++){
+      var id=vidId(items[i]);if(!id)continue;
+      var title=items[i].title||'Video PKLSUSU';
+      html+='<a class="video-card" href="https://www.youtube.com/watch?v='+esc(id)+'">'+
+        '<img loading="lazy" src="https://i.ytimg.com/vi/'+esc(id)+'/hqdefault.jpg" alt="'+esc(title)+'">'+
+        '<span class="vc-body"><span class="vc-tag">Video Terbaru</span><h4>'+esc(title)+'</h4></span></a>';
+      count++;
+    }
+    if(count)box.innerHTML=html;
+  }
+  function load(){
+    var rss='https://www.youtube.com/feeds/videos.xml?channel_id=UCxriZr40y5eoY8G6YzlTROA';
+    fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss)+'&_='+Date.now())
+      .then(function(r){return r.json();})
+      .then(function(d){if(d&&d.items&&d.items.length)render(d.items);})
+      .catch(function(){/* kartu cadangan tetap tampil */});
+  }
+  load();
+  setInterval(function(){if(!document.hidden)load();},5*60*1000);
+})();

@@ -84,3 +84,16 @@ footer h3{color:#fff;margin:0 0 12px}footer a{color:#dcefe3}footer ul{list-style
 .label-block ul{margin:0;padding-left:20px}
 .label-block li{margin:6px 0}
 .widget-note{color:var(--muted);font-size:14px;margin:16px 0 8px}
+
+/* Video YouTube ukuran sedang + daftar video */
+.video-frame{max-width:720px;margin:0 auto}
+.youtube h3.video-sub{margin:30px 0 14px;font-size:20px}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.video-card:hover{box-shadow:0 8px 24px rgba(20,40,28,.10)}
+.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#102018}
+.video-card .vc-body{padding:12px 14px 14px}
+.video-card .vc-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.video-card h4{margin:0;font-size:15px;line-height:1.4}
+@media(max-width:900px){.video-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.video-grid{grid-template-columns:1fr}.youtube{padding:24px 18px}}
