@@ -67,3 +67,20 @@ footer h3{color:#fff;margin:0 0 12px}footer a{color:#dcefe3}footer ul{list-style
 .related li{font-size:16px}
 .pilihan{margin-top:42px}
 @media(max-width:620px){.page-article{padding:24px}}
+
+/* Kategori & label */
+.taxonomy{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.taxonomy-card{margin:0 0 14px}
+.chip{background:#eef6f0;border:1px solid #d7e9dc;color:var(--green2);padding:5px 11px;border-radius:999px;font-weight:700;font-size:13px}
+.chip:hover{background:#dff0e5;text-decoration:none}
+.chip-cat{background:var(--green);border-color:var(--green);color:#fff}
+.chip-cat:hover{background:var(--green2)}
+.cat-title{font-size:32px;line-height:1.15;margin:0;letter-spacing:-.02em}
+.cat-subtitle{font-size:26px;margin:38px 0 6px}
+.cat-intro{max-width:860px;color:#33413a;font-size:17px;margin:0 0 6px}
+.cat-grid{margin-top:22px}
+.label-block{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-top:14px;scroll-margin-top:96px}
+.label-block h3{margin:0 0 8px;font-size:18px}
+.label-block ul{margin:0;padding-left:20px}
+.label-block li{margin:6px 0}
+.widget-note{color:var(--muted);font-size:14px;margin:16px 0 8px}
