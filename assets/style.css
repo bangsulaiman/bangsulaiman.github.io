@@ -50,3 +50,20 @@ footer h3{color:#fff;margin:0 0 12px}footer a{color:#dcefe3}footer ul{list-style
 .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:32px;padding-top:20px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero-grid,.layout{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.nav{display:none;position:absolute;left:16px;right:16px;top:78px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;flex-direction:column;align-items:stretch;box-shadow:var(--shadow)}.nav.open{display:flex}.menu-btn{display:block}.site-header{position:relative}}
 @media(max-width:620px){.topbar .wrap{justify-content:center;text-align:center}.topbar .hide{display:none}.grid{grid-template-columns:1fr}.hero{padding:44px 0}.search{border-radius:18px;flex-direction:column}.search button{width:100%}.about{grid-template-columns:1fr;padding:24px}.footer-grid{grid-template-columns:1fr}.brand strong{font-size:21px}.logo{width:44px;height:44px}}
+
+/* Halaman artikel & informasi */
+.breadcrumb{font-size:14px;color:var(--muted);margin-bottom:18px}
+.breadcrumb a{font-weight:700}
+.page-article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px;box-shadow:0 4px 18px rgba(20,40,28,.04);max-width:860px}
+.page-article h1{font-size:clamp(30px,4.5vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+.page-article h2{font-size:24px;line-height:1.25;margin:30px 0 10px}
+.page-article p{margin:0 0 16px;font-size:17px}
+.page-article ul{margin:0 0 16px;padding-left:22px}
+.page-article li{margin:8px 0;font-size:17px}
+.article-meta{color:var(--muted);font-size:14px;font-weight:650;border-bottom:1px solid var(--line);padding-bottom:14px}
+.related{background:#eef6f0;border:1px solid #d7e9dc;border-radius:16px;padding:20px 22px;margin-top:34px}
+.related h2{margin:0 0 10px;font-size:20px}
+.related ul{margin:0;padding-left:20px}
+.related li{font-size:16px}
+.pilihan{margin-top:42px}
+@media(max-width:620px){.page-article{padding:24px}}
