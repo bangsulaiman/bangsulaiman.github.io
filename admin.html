@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel PKLSUSU — Tulis Artikel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f2f5;color:#1d2327}
+header{background:#1d2327;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header strong{font-size:17px}header a{color:#9fd8b4;text-decoration:none;font-size:14px}
+.wrap{max-width:980px;margin:22px auto;padding:0 16px 60px}
+.card{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:20px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1px solid #8c8f94;border-radius:6px;font-size:15px;font-family:inherit}
+#judul{font-size:20px;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;border:1px solid #8c8f94;border-bottom:none;border-radius:6px 6px 0 0;padding:6px;background:#f6f7f7}
+.toolbar button{border:1px solid #c3c4c7;background:#fff;border-radius:4px;padding:6px 10px;cursor:pointer;font-size:14px}
+.toolbar button:hover{background:#eef6f0}
+#editor{min-height:340px;border:1px solid #8c8f94;border-radius:0 0 6px 6px;padding:14px 16px;font-size:16px;line-height:1.65;background:#fff;outline:none}
+#editor:focus{border-color:#0f6b3f}
+.btn{background:#0f6b3f;color:#fff;border:none;border-radius:6px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+.btn:disabled{background:#9db8a8;cursor:wait}
+.btn2{background:#fff;color:#0f6b3f;border:1px solid #0f6b3f;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600}
+.note{font-size:13.5px;color:#50575e;line-height:1.55}
+#status{margin-top:14px;padding:12px 14px;border-radius:6px;display:none;font-size:15px;line-height:1.55}
+.ok{background:#e6f4ea;border:1px solid #0f6b3f}.err{background:#fdecea;border:1px solid #b3261e}
+ul.artikel{list-style:none;margin:0;padding:0}ul.artikel li{padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ul.artikel a{color:#0f6b3f;text-decoration:none;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>Panel PKLSUSU</strong><span><a href="./">Lihat Website</a> &nbsp; <a href="#" id="keluar">Keluar</a></span></header>
+<div class="wrap">
+  <div class="card" id="loginCard">
+    <h1>Masuk Panel</h1>
+    <p class="note">Panel ini hanya untuk Bang Sulaiman. Masuk memakai <strong>kunci akses GitHub</strong> Bang sendiri. Kunci disimpan hanya di browser ini dan tidak dikirim ke mana pun selain GitHub. Jangan bagikan kunci ini kepada siapa pun.</p>
+    <label for="token">Kunci akses GitHub</label>
+    <input type="password" id="token" placeholder="Tempel kunci akses di sini" autocomplete="off">
+    <p style="margin-top:16px"><button class="btn" id="masuk">Masuk</button></p>
+    <p class="note">Belum punya kunci? Buat di GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Pilih repository <em>bangsulaiman.github.io</em>, izin <em>Contents: Read and write</em>.</p>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="card">
+      <h1>Tulis Artikel Baru</h1>
+      <p class="note">Isi seperti di WordPress: judul, kategori, label, lalu tulis isinya. Klik <strong>Terbitkan</strong> dan artikel langsung menjadi halaman di website, masuk daftar Artikel Pilihan dan sitemap otomatis.</p>
+      <label for="judul">Judul artikel</label>
+      <input type="text" id="judul" placeholder="Tulis judul yang menarik">
+      <div class="row">
+        <div>
+          <label for="kategori">Kategori</label>
+          <select id="kategori">
+            <option value="pangkalan-susu">Pangkalan Susu</option>
+            <option value="layanan-warga">Layanan Warga</option>
+            <option value="wisata-kuliner">Wisata &amp; Kuliner</option>
+            <option value="budaya-lagu">Budaya &amp; Lagu</option>
+            <option value="umkm-kreator">UMKM &amp; Kreator</option>
+            <option value="pendidikan-lingkungan">Pendidikan &amp; Lingkungan</option>
+          </select>
+        </div>
+        <div>
+          <label for="label">Label (pisahkan dengan koma)</label>
+          <input type="text" id="label" placeholder="Pangkalan Susu, Langkat">
+        </div>
+      </div>
+      <label for="ringkasan">Ringkasan singkat (untuk Google dan kartu artikel)</label>
+      <textarea id="ringkasan" rows="2" placeholder="Satu-dua kalimat tentang isi artikel"></textarea>
+      <label for="gambar">Alamat gambar (boleh dikosongkan)</label>
+      <input type="text" id="gambar" placeholder="https://...">
+      <label>Isi artikel</label>
+      <div class="toolbar">
+        <button type="button" data-cmd="bold"><b>B</b></button>
+        <button type="button" data-cmd="italic"><i>I</i></button>
+        <button type="button" data-block="h2">Judul Besar</button>
+        <button type="button" data-block="h3">Judul Kecil</button>
+        <button type="button" data-block="p">Paragraf</button>
+        <button type="button" data-cmd="insertUnorderedList">• Daftar</button>
+        <button type="button" data-cmd="insertOrderedList">1. Daftar</button>
+        <button type="button" id="btnLink">🔗 Tautan</button>
+        <button type="button" id="btnImg">🖼 Gambar</button>
+        <button type="button" data-cmd="undo">↩ Urungkan</button>
+      </div>
+      <div id="editor" contenteditable="true"><p>Tulis artikel Bang di sini…</p></div>
+      <p style="margin-top:18px"><button class="btn" id="terbitkan">Terbitkan Artikel</button></p>
+      <div id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Artikel di Website Ini</h2>
+      <ul class="artikel" id="daftar"><li class="note">Memuat…</li></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+var OWNER='bangsulaiman',REPO='bangsulaiman.github.io',BRANCH='main';
+var KAT={'pangkalan-susu':'Pangkalan Susu','layanan-warga':'Layanan Warga','wisata-kuliner':'Wisata & Kuliner','budaya-lagu':'Budaya & Lagu','umkm-kreator':'UMKM & Kreator','pendidikan-lingkungan':'Pendidikan & Lingkungan'};
+function token(){return localStorage.getItem('pklsusu_token')||'';}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70);}
+function b64(str){return btoa(unescape(encodeURIComponent(str)));}
+function unb64(str){return decodeURIComponent(escape(atob(str.replace(/\n/g,''))));}
+function api(path,opt){
+  opt=opt||{};opt.headers={'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'};
+  return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,opt).then(function(r){
+    return r.json().then(function(d){if(!r.ok)throw new Error(d.message||('GitHub menolak: '+r.status));return d;});
+  });
+}
+function status(msg,ok){var s=document.getElementById('status');s.style.display='block';s.className=ok?'ok':'err';s.innerHTML=msg;}
+function tampilPanel(){
+  document.getElementById('loginCard').style.display='none';
+  document.getElementById('panel').style.display='block';
+  api('/git/trees/'+BRANCH).then(function(d){
+    var items=d.tree.filter(function(f){return /^artikel-.*\.html$/.test(f.path);});
+    document.getElementById('daftar').innerHTML=items.map(function(f){
+      return '<li><a href="'+f.path+'">'+esc(f.path.replace(/^artikel-|\.html$/g,'').replace(/-/g,' '))+'</a><span class="note">'+f.path+'</span></li>';
+    }).join('')||'<li class="note">Belum ada artikel.</li>';
+  }).catch(function(e){document.getElementById('daftar').innerHTML='<li class="note">Gagal memuat daftar: '+esc(e.message)+'</li>';});
+}
+document.getElementById('masuk').onclick=function(){
+  var t=document.getElementById('token').value.trim();
+  if(!t){alert('Tempel dulu kunci aksesnya, Bang.');return;}
+  localStorage.setItem('pklsusu_token',t);
+  api('').then(tampilPanel).catch(function(e){localStorage.removeItem('pklsusu_token');alert('Kunci tidak diterima GitHub: '+e.message);});
+};
+document.getElementById('keluar').onclick=function(e){e.preventDefault();localStorage.removeItem('pklsusu_token');location.reload();};
+if(token()){api('').then(tampilPanel).catch(function(){localStorage.removeItem('pklsusu_token');});}
+
+document.querySelectorAll('.toolbar button[data-cmd]').forEach(function(b){
+  b.onclick=function(){document.execCommand(b.dataset.cmd,false,null);document.getElementById('editor').focus();};
+});
+document.querySelectorAll('.toolbar button[data-block]').forEach(function(b){
+  b.onclick=function(){document.execCommand('formatBlock',false,b.dataset.block);document.getElementById('editor').focus();};
+});
+document.getElementById('btnLink').onclick=function(){
+  var u=prompt('Alamat tautan (https://…)');if(u)document.execCommand('createLink',false,u);
+};
+document.getElementById('btnImg').onclick=function(){
+  var u=prompt('Alamat gambar (https://…)');
+  if(u)document.execCommand('insertHTML',false,'<p><img src="'+esc(u)+'" alt="" style="max-width:100%;border-radius:12px"></p>');
+};
+
+function putFile(path,content,message){
+  return api('/contents/'+path+'?ref='+BRANCH).then(function(d){return d.sha;}).catch(function(){return null;})
+  .then(function(sha){
+    var body={message:message,content:b64(content),branch:BRANCH};
+    if(sha)body.sha=sha;
+    return api('/contents/'+path,{method:'PUT',body:JSON.stringify(body)});
+  });
+}
+function getFile(path){
+  return api('/contents/'+path+'?ref='+BRANCH).then(function(d){return unb64(d.content);});
+}
+
+document.getElementById('terbitkan').onclick=function(){
+  var judul=document.getElementById('judul').value.trim();
+  var katSlug=document.getElementById('kategori').value,kat=KAT[katSlug];
+  var labels=document.getElementById('label').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
+  var ringkasan=document.getElementById('ringkasan').value.trim();
+  var gambar=document.getElementById('gambar').value.trim();
+  var isi=document.getElementById('editor').innerHTML.trim();
+  if(!judul){alert('Judulnya belum diisi, Bang.');return;}
+  if(isi.replace(/<[^>]+>/g,'').trim().length<200){alert('Isi artikelnya masih terlalu pendek, Bang. Tulis lebih lengkap dulu.');return;}
+  if(!ringkasan)ringkasan=isi.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,150);
+  var file='artikel-'+slug(judul)+'.html';
+  var url='https://bangsulaiman.github.io/'+file;
+  var tgl=new Date(),iso=tgl.toISOString().slice(0,10);
+  var tglIndo=tgl.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  var chips='<a class="chip chip-cat" href="kategori-'+katSlug+'.html">'+esc(kat)+'</a>'+labels.map(function(l){
+    return '<a class="chip" href="kategori.html#label-'+slug(l)+'">'+esc(l)+'</a>';}).join('');
+  var ld=JSON.stringify({'@context':'https://schema.org','@graph':[
+    {'@type':'BlogPosting',headline:judul,description:ringkasan,author:{'@type':'Person',name:'Bang Sulaiman'},
+     publisher:{'@type':'Person',name:'Bang Sulaiman'},datePublished:iso,dateModified:iso,articleSection:kat,
+     keywords:labels.join(', '),inLanguage:'id-ID',mainEntityOfPage:{'@type':'WebPage','@id':url},url:url},
+    {'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'Beranda',item:'https://bangsulaiman.github.io/'},
+      {'@type':'ListItem',position:2,name:kat,item:'https://bangsulaiman.github.io/kategori-'+katSlug+'.html'},
+      {'@type':'ListItem',position:3,name:judul,item:url}]}]});
+  var html='<!doctype html>\n<html lang="id">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+
+  '<title>'+esc(judul)+' | PKLSUSU</title>\n<meta name="description" content="'+esc(ringkasan)+'">\n<meta name="robots" content="index,follow">\n'+
+  '<link rel="canonical" href="'+url+'">\n<meta property="og:type" content="article">\n<meta property="og:title" content="'+esc(judul)+'">\n'+
+  '<meta property="og:description" content="'+esc(ringkasan)+'">\n<meta property="og:url" content="'+url+'">\n<meta name="theme-color" content="#0f6b3f">\n'+
+  '<link rel="stylesheet" href="assets/style.css">\n<script type="application/ld+json">'+ld+'<\/script>\n'+
+  '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9555233301770441" crossorigin="anonymous"><\/script>\n</head>\n<body>\n'+
+  '<div class="topbar"><div class="wrap"><span>Pangkalan Susu • Kabupaten Langkat • Sumatera Utara</span><span class="hide"><a href="https://pkl-susu.blogspot.com/">Blog PKLSUSU</a> &nbsp;•&nbsp; <a href="https://www.youtube.com/@pklsusu">YouTube PKLSUSU</a></span></div></div>\n'+
+  '<header class="site-header"><div class="wrap header-in"><a class="brand" href="./" aria-label="Beranda PKLSUSU"><span class="logo">PS</span><span><strong>PKLSUSU</strong><small>Portal Pangkalan Susu</small></span></a>'+
+  '<button class="menu-btn" aria-expanded="false" aria-label="Buka menu">Menu</button><nav class="nav" aria-label="Menu utama"><a href="./">Beranda</a><a href="index.html#artikel">Artikel Terbaru</a><a href="index.html#video">Video YouTube</a><a href="kategori.html">Kategori</a><a href="tentang.html">Tentang</a><a href="kontak.html">Kontak</a><a class="cta" href="https://pkl-susu.blogspot.com/">Buka Blog PKLSUSU</a></nav></div></header>\n'+
+  '<main class="wrap">\n<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Beranda</a> <span aria-hidden="true">›</span> <a href="kategori-'+katSlug+'.html">'+esc(kat)+'</a> <span aria-hidden="true">›</span> <span aria-current="page">'+esc(judul)+'</span></nav>\n'+
+  '<article class="page-article">\n<h1>'+esc(judul)+'</h1>\n<p class="article-meta">Oleh Bang Sulaiman • '+tglIndo+'</p>\n'+
+  '<div class="taxonomy">'+chips+'</div>\n'+
+  (gambar?'<p><img src="'+esc(gambar)+'" alt="'+esc(judul)+'" style="max-width:100%;border-radius:14px"></p>\n':'')+
+  isi+'\n<div class="related"><h2>Baca Juga di Blog PKLSUSU</h2><ul><li><a href="https://pkl-susu.blogspot.com/search?q='+encodeURIComponent(judul)+'">Artikel terkait di blog PKLSUSU</a></li></ul></div>\n</article>\n</main>\n'+
+  '<footer><div class="wrap"><div class="footer-grid"><div><h3>PKLSUSU</h3><p>Portal informasi Kecamatan Pangkalan Susu, Kabupaten Langkat, Sumatera Utara.</p></div>'+
+  '<div><h3>Jelajahi</h3><ul><li><a href="index.html#artikel">Artikel Terbaru</a></li><li><a href="kategori.html">Kategori</a></li><li><a href="tentang.html">Tentang</a></li><li><a href="kontak.html">Kontak</a></li><li><a href="https://pkl-susu.blogspot.com/">Blog PKLSUSU</a></li></ul></div>'+
+  '<div><h3>Informasi</h3><ul><li><a href="privasi.html">Kebijakan Privasi</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="https://www.youtube.com/@pklsusu">YouTube PKLSUSU</a></li></ul></div></div>'+
+  '<div class="copy"><span>© '+tgl.getFullYear()+' Bang Sulaiman — PKLSUSU</span><span>Pangkalan Susu, Langkat</span></div></div></footer>\n'+
+  '<script src="assets/app.js" defer><\/script>\n</body>\n</html>\n';
+
+  var btn=this;btn.disabled=true;btn.textContent='Menerbitkan…';
+  status('Sedang menerbitkan artikel…',true);
+  putFile(file,html,'Artikel baru: '+judul)
+  .then(function(){return getFile('sitemap.xml');})
+  .then(function(sm){
+    if(sm.indexOf(url)===-1)sm=sm.replace('</urlset>','  <url><loc>'+url+'</loc><lastmod>'+iso+'</lastmod></url>\n</urlset>');
+    return putFile('sitemap.xml',sm,'Sitemap: tambah '+file);
+  })
+  .then(function(){return getFile('index.html');})
+  .then(function(idx){
+    var card='<article class="card"><div class="card-body"><div class="meta"><a class="tag" href="kategori-'+katSlug+'.html">'+esc(kat)+'</a><span>'+tglIndo+'</span></div><h3><a href="'+file+'">'+esc(judul)+'</a></h3><p>'+esc(ringkasan)+'</p><div class="taxonomy taxonomy-card">'+chips+'</div><a class="readmore" href="'+file+'">Baca selengkapnya →</a></div></article>';
+    if(idx.indexOf(file)===-1)idx=idx.replace('<!--ARTIKEL-BARU-->','<!--ARTIKEL-BARU-->\n      '+card);
+    return putFile('index.html',idx,'Beranda: kartu artikel '+judul);
+  })
+  .then(function(){
+    btn.disabled=false;btn.textContent='Terbitkan Artikel';
+    status('✅ Artikel terbit! Alamatnya: <a href="'+url+'">'+url+'</a><br>GitHub Pages butuh beberapa menit sampai halaman bisa dibuka. Artikel juga sudah masuk Artikel Pilihan di beranda dan sitemap.',true);
+    tampilPanel();
+  })
+  .catch(function(e){
+    btn.disabled=false;btn.textContent='Terbitkan Artikel';
+    status('❌ Gagal menerbitkan: '+esc(e.message)+'<br>Periksa kunci akses Bang punya izin Contents: Read and write untuk repository ini.',false);
+  });
+};
+</script>
+</body>
+</html>
