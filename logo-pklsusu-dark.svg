@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" role="img" aria-label="PKLSUSU — Portal Informasi Pangkalan Susu">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d6fe0"/>
+      <stop offset="1" stop-color="#4b3fd6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="152" height="152" rx="34" fill="url(#g)"/>
+  <circle cx="112" cy="46" r="17" fill="#ffcf6b"/>
+  <path d="M70 38 L70 96 L38 96 Z" fill="#bcd9ff"/>
+  <path d="M78 30 L78 96 L116 96 Z" fill="#ffffff"/>
+  <path d="M30 104 L130 104 L114 122 L46 122 Z" fill="#ffffff"/>
+  <path d="M28 134 q14 -7 28 0 t28 0 t28 0 t28 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M28 146 q14 -7 28 0 t28 0 t28 0 t28 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <text x="178" y="88" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700" fill="#ffffff" letter-spacing="1">PKLSUSU</text>
+  <text x="180" y="122" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#9ec5ff">Portal Informasi Pangkalan Susu</text>
+</svg>
