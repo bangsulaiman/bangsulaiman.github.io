@@ -76,7 +76,7 @@
   }
   function render(items){
     var html='',count=0;
-    for(var i=0;i<items.length&&count<6;i++){
+    for(var i=0;i<items.length&&count<3;i++){
       var id=vidId(items[i]);if(!id)continue;
       var title=items[i].title||'Video PKLSUSU';
       html+='<a class="video-card" href="https://www.youtube.com/watch?v='+esc(id)+'">'+
