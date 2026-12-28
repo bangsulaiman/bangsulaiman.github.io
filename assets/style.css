@@ -139,3 +139,4 @@ footer h3{color:#fff;margin:0 0 12px}footer a{color:#dcefe3}footer ul{list-style
   .video-card img{width:118px;flex-basis:118px}
   .video-card h4{font-size:12px}
 }
+.logo-img{width:52px;height:52px;border-radius:14px;box-shadow:var(--shadow);flex:0 0 auto}
