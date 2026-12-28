@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Ilustrasi Muse AI untuk Menulis Artikel dan Blog: Pengenalan Lengkap">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6b3f"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="665" cy="82" r="44" fill="#ffd94d" opacity=".95"/>
+<ellipse cx="150" cy="78" rx="82" ry="24" fill="#ffffff" opacity=".88"/>
+<path d="M0 330 Q100 300 200 330 T400 330 T600 330 T800 330 V450 H0 Z" fill="#ffffff" opacity=".22"/>
+<circle cx="400" cy="200" r="92" fill="#ffffff" opacity=".94"/>
+<text x="400" y="235" text-anchor="middle" font-size="92">📝</text>
+<text x="400" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#ffffff">Muse AI — Tutorial Lengkap PKLSUSU</text>
+</svg>
