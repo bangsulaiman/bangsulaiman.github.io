@@ -22,7 +22,7 @@
     '<a class="readmore" href="'+esc(url)+'">Baca selengkapnya →</a></div></article>';
   }
 
-  var PAGE=12,startIndex=1,loading=false,loadedMore=false;
+  var PAGE=6,startIndex=1,loading=false,loadedMore=false;
   var box=document.getElementById('latest-posts');
   var moreBtn=document.getElementById('load-more');
   var status=document.getElementById('feed-status');
