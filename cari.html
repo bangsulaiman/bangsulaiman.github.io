@@ -40,7 +40,7 @@ document.getElementById('q').value=q;
 async function cari(kata){
  const r=await fetch('search-index.json');const data=await r.json();
  const k=kata.toLowerCase().split(' ').filter(Boolean);
- const hasil=k.length?data.filter(x=>k.every(w=>x.t.toLowerCase().includes(w))):data.slice(0,50);
+ const hasil=k.length?data.filter(x=>k.every(w=>x.t.toLowerCase().includes(w))):data.slice(0,50); if(!k.length)document.getElementById('info').textContent='Ketik kata kunci dulu, atau pilih artikel di bawah ini'; else
  document.getElementById('info').textContent=hasil.length+' artikel ditemukan';
  document.getElementById('hasil').innerHTML=hasil.slice(0,200).map(x=>'<li><a href="'+x.u+'">'+x.t+'</a></li>').join('');
 }
