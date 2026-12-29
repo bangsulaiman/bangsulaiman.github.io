@@ -303,3 +303,13 @@ body{font-size:14px;line-height:1.55}
 .page-article p{font-size:14.5px;line-height:1.65}
 .widget h3{font-size:15px}
 footer{font-size:13.5px}
+
+/* Kategori ala topik Google News */
+.chips{gap:8px}
+.chips a{background:#fff;border:1px solid #dadce0;color:#5f6368;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500}
+.chips a:hover{color:#1a73e8;border-color:#1a73e8;text-decoration:none}
+.widget{border-radius:16px;padding:16px 18px}
+.widget h3{border-bottom:0;font-size:16px;font-weight:500;color:#202124;padding-bottom:4px}
+.widget li{padding:8px 0;font-size:14px}
+.section-head{border-bottom:1px solid #dadce0;padding-bottom:8px}
+.section-head h2 a{color:#202124}
