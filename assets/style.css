@@ -313,3 +313,12 @@ footer{font-size:13.5px}
 .widget li{padding:8px 0;font-size:14px}
 .section-head{border-bottom:1px solid #dadce0;padding-bottom:8px}
 .section-head h2 a{color:#202124}
+
+/* Jarak antar bagian rapat */
+main{padding:10px 0 28px}
+.section-head{margin:14px 0 8px;padding-bottom:6px}
+.layout{gap:20px}
+.about,.youtube{margin-top:18px;padding:18px}
+.widget{margin-bottom:12px}
+.hero{padding:12px 0 6px!important}
+.card{padding:10px 0}
