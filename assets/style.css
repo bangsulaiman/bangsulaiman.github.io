@@ -359,3 +359,11 @@ html.dark .topic-box{background:#18211b;border-color:#2a362e}
 .topics .youtube{grid-column:span 2;margin:0}
 @media(max-width:980px){.layout aside{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .youtube{grid-column:span 2}}
 @media(max-width:640px){.layout aside{grid-template-columns:1fr}.topics .youtube{grid-column:span 1}}
+
+/* Widget kembali di kanan, artikel pilihan mengisi kolom utama */
+.layout{grid-template-columns:minmax(0,1fr) 240px!important;align-items:start}
+.layout aside{display:block}
+.layout aside .widget{margin-bottom:12px}
+.pilihan .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pilihan .topics .youtube{grid-column:span 2}
+@media(max-width:900px){.layout{grid-template-columns:1fr!important}.pilihan .topics{grid-template-columns:1fr}.pilihan .topics .youtube{grid-column:span 1}}
