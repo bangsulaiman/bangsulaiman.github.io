@@ -367,3 +367,4 @@ html.dark .topic-box{background:#18211b;border-color:#2a362e}
 .pilihan .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pilihan .topics .youtube{grid-column:span 2}
 @media(max-width:900px){.layout{grid-template-columns:1fr!important}.pilihan .topics{grid-template-columns:1fr}.pilihan .topics .youtube{grid-column:span 1}}
+.layout aside{position:sticky;top:76px}
