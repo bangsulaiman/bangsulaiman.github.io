@@ -322,3 +322,11 @@ main{padding:10px 0 28px}
 .widget{margin-bottom:12px}
 .hero{padding:12px 0 6px!important}
 .card{padding:10px 0}
+
+/* Kolom kanan minimalis */
+.layout{grid-template-columns:minmax(0,1fr) 240px;gap:18px}
+.widget{padding:12px 14px;border-radius:12px}
+.widget h3{font-size:14px;margin-bottom:8px}
+.widget li{padding:6px 0;font-size:13px}
+.chips a{padding:5px 10px;font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
