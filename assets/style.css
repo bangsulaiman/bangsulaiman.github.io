@@ -192,3 +192,5 @@ html.dark .dark-btn{background:#18211b;color:#e6ede8;border-color:#2a362e}
 .tts-box{margin:12px 0 16px;display:flex;gap:9px;flex-wrap:wrap}
 .tts-btn,.tts-stop{border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:14.5px}
 .tts-btn{background:var(--green);color:#fff}.tts-stop{background:#c00;color:#fff}
+.card .thumb{aspect-ratio:16/9;max-height:150px}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
