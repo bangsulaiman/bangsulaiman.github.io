@@ -219,3 +219,5 @@ html.dark .dark-btn{background:#18211b;color:#e6ede8;border-color:#2a362e}
 html.dark .grid{background:#18211b;border-color:#2a362e}
 html.dark .card{border-color:#2a362e}
 @media(max-width:560px){.card .thumb{flex-basis:104px;width:104px;height:72px;max-height:72px}.card h3{font-size:15px}.grid{padding:4px 14px}}
+.card .thumb{flex:0 0 168px;width:168px;height:104px;max-height:104px;border-radius:14px}
+@media(max-width:560px){.card .thumb{flex-basis:118px;width:118px;height:80px;max-height:80px;border-radius:12px}}
