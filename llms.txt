@@ -1,5 +1,5 @@
 # Bang Sulaiman — PKLSUSU
-> Portal Pangkalan Susu, Tutorial AI & Lagu Melayu Langkat. Website resmi Bang Sulaiman dari Pangkalan Susu, Kabupaten Langkat, Sumatera Utara. Berisi 5000 artikel original tentang teknologi AI, Pangkalan Susu, layanan warga, wisata kuliner, budaya lagu Melayu, UMKM kreator, pendidikan lingkungan.
+> Portal Pangkalan Susu, Tutorial AI & Lagu Melayu Langkat. Website resmi Bang Sulaiman dari Pangkalan Susu, Kabupaten Langkat, Sumatera Utara. Berisi 6000 artikel original tentang teknologi AI, Pangkalan Susu, layanan warga, wisata kuliner, budaya lagu Melayu, UMKM kreator, pendidikan lingkungan.
 - Website: https://bangsulaiman.github.io/
 - Blog: https://pkl-susu.blogspot.com/
 - YouTube: https://www.youtube.com/@pklsusu
