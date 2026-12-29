@@ -368,3 +368,7 @@ html.dark .topic-box{background:#18211b;border-color:#2a362e}
 .pilihan .topics .youtube{grid-column:span 2}
 @media(max-width:900px){.layout{grid-template-columns:1fr!important}.pilihan .topics{grid-template-columns:1fr}.pilihan .topics .youtube{grid-column:span 1}}
 .layout aside{position:sticky;top:76px}
+.layout{display:grid!important;grid-template-columns:minmax(0,1fr) 240px!important}
+.layout>div{min-width:0;grid-column:1}
+.layout>aside{min-width:0;grid-column:2;grid-row:1;position:sticky;top:76px}
+@media(max-width:900px){.layout{grid-template-columns:1fr!important}.layout>aside{grid-column:1;grid-row:auto;position:static}}
