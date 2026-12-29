@@ -221,3 +221,45 @@ html.dark .card{border-color:#2a362e}
 @media(max-width:560px){.card .thumb{flex-basis:104px;width:104px;height:72px;max-height:72px}.card h3{font-size:15px}.grid{padding:4px 14px}}
 .card .thumb{flex:0 0 168px;width:168px;height:104px;max-height:104px;border-radius:14px}
 @media(max-width:560px){.card .thumb{flex-basis:118px;width:118px;height:80px;max-height:80px;border-radius:12px}}
+
+/* Tampilan keseluruhan ala Google News */
+body{background:#fff;font-family:Roboto,Arial,system-ui,sans-serif;color:#202124}
+.topbar{display:none}
+.site-header{background:#fff;border-bottom:1px solid #dadce0;box-shadow:none}
+.header-in{padding:10px 0}
+.brand strong{font-size:22px;font-weight:500;color:#202124}
+.brand small{color:#5f6368}
+.logo-img{width:40px;height:40px}
+.nav{gap:18px;font-size:14px;font-weight:500}
+.nav a{color:#5f6368;padding:6px 2px}
+.nav a:hover{color:#1a73e8;text-decoration:none}
+.nav .cta{background:#1a73e8;color:#fff;border-radius:999px;padding:8px 16px}
+.dark-btn{border-color:#dadce0;color:#5f6368}
+.hero{background:#fff;color:#202124;padding:22px 0 6px;border-bottom:1px solid #dadce0}
+.hero h1{font-size:30px;font-weight:500;letter-spacing:0;color:#202124}
+.hero p{color:#5f6368;font-size:15px}
+.eyebrow{color:#1a73e8}
+.hero-card{background:#f8f9fa;border:1px solid #dadce0;color:#202124}
+.hero-card p{color:#5f6368}
+.hero-card a{background:#1a73e8;color:#fff}
+.search{box-shadow:none;border:1px solid #dadce0;background:#f1f3f4}
+.search button{background:#1a73e8;color:#fff}
+main{padding:18px 0 40px}
+.section-head h2{font-size:22px;font-weight:500;color:#202124}
+.section-head p{color:#5f6368}
+.grid{border:0;padding:0;border-radius:0}
+.card{padding:16px 0;border-bottom:1px solid #e8eaed}
+.tag{color:#5f6368;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700}
+.meta{color:#5f6368;font-size:12.5px}
+.card h3{font-size:17px;font-weight:500;color:#202124}
+.card h3 a{color:#202124}
+.card p{color:#5f6368}
+.readmore{color:#1a73e8;font-weight:500}
+.widget,.about,.youtube,.comments,.share-box,.related-box,.page-article{background:#fff;border:1px solid #dadce0;box-shadow:none;border-radius:16px}
+.btn{background:#1a73e8}
+footer{background:#f8f9fa;color:#5f6368;border-top:1px solid #dadce0}
+footer h3{color:#202124}footer a{color:#5f6368}
+.copy{border-color:#dadce0}
+html.dark body{background:#202124;color:#e8eaed}
+html.dark .site-header,html.dark .hero{background:#202124;border-color:#3c4043}
+html.dark .brand strong,html.dark .hero h1,html.dark .section-head h2,html.dark .card h3 a{color:#e8eaed}
