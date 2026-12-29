@@ -372,3 +372,8 @@ html.dark .topic-box{background:#18211b;border-color:#2a362e}
 .layout>div{min-width:0;grid-column:1}
 .layout>aside{min-width:0;grid-column:2;grid-row:1;position:sticky;top:76px}
 @media(max-width:900px){.layout{grid-template-columns:1fr!important}.layout>aside{grid-column:1;grid-row:auto;position:static}}
+@media(max-width:900px) and (min-width:701px){
+.layout{grid-template-columns:minmax(0,1fr) 220px!important}
+.layout>aside{grid-column:2;grid-row:1;position:sticky;top:76px}
+.pilihan .topics{grid-template-columns:1fr}
+}
