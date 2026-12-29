@@ -377,3 +377,9 @@ html.dark .topic-box{background:#18211b;border-color:#2a362e}
 .layout>aside{grid-column:2;grid-row:1;position:sticky;top:76px}
 .pilihan .topics{grid-template-columns:1fr}
 }
+
+/* Responsif semua layar */
+img,iframe{max-width:100%}
+@media(max-width:1100px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.pilihan .topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.header-in{flex-wrap:wrap}.nav{flex-wrap:wrap;justify-content:flex-start}.grid{grid-template-columns:1fr}.topics,.pilihan .topics{grid-template-columns:1fr}.topics .youtube,.pilihan .topics .youtube{grid-column:span 1}}
+@media(max-width:700px){.layout{grid-template-columns:1fr!important}.layout>aside{grid-column:1;grid-row:auto;position:static}.wrap{width:calc(100% - 24px)}.hero h1{font-size:20px!important}.card .thumb{flex-basis:88px;width:88px;height:62px;max-height:62px}}
