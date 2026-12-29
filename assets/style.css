@@ -194,3 +194,15 @@ html.dark .dark-btn{background:#18211b;color:#e6ede8;border-color:#2a362e}
 .tts-btn{background:var(--green);color:#fff}.tts-stop{background:#c00;color:#fff}
 .card .thumb{aspect-ratio:16/9;max-height:150px}
 .card .thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Susunan artikel minimalis rapi */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border-radius:14px;box-shadow:none}
+.card .thumb{aspect-ratio:16/9;max-height:118px}
+.card-body{padding:12px 14px}
+.card h3{font-size:15.5px;line-height:1.35;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card p{font-size:13.5px;line-height:1.5;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:11px;margin-bottom:5px}
+.readmore{font-size:13.5px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card .thumb{max-height:150px}}
