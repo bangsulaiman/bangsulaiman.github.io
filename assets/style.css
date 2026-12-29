@@ -330,3 +330,8 @@ main{padding:10px 0 28px}
 .widget li{padding:6px 0;font-size:13px}
 .chips a{padding:5px 10px;font-size:12px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
+.popular{margin:0;padding-left:20px}
+.popular li{padding:6px 0;border-bottom:1px solid #e8eaed;font-size:13px;line-height:1.4}
+.popular li:last-child{border-bottom:0}
+.popular a{color:#202124}
+.popular a:hover{color:#1a73e8}
