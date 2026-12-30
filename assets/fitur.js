@@ -59,13 +59,17 @@ if(art){
  var btn=box.querySelector('.tts-btn'),stop=box.querySelector('.tts-stop');
  btn.onclick=function(){
   speechSynthesis.cancel();
-  var teks=[].slice.call(art.querySelectorAll('h1,h2,p')).map(function(e){return e.textContent;}).join('. ');
-  var u=new SpeechSynthesisUtterance(teks);u.lang='id-ID';u.rate=0.95;
+  var teks=[].slice.call(art.querySelectorAll('h1,h2,p')).map(function(e){return e.textContent.trim();}).filter(Boolean).join('. ');
+  var potong=teks.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[teks];
   var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('id')===0;})[0];
-  if(v)u.voice=v;
-  u.onend=u.onerror=function(){btn.textContent='🔊 Dengarkan Artikel';stop.style.display='none';};
-  speechSynthesis.speak(u);
   btn.textContent='🔊 Sedang Membaca…';stop.style.display='';
+  potong.forEach(function(kalimat,i){
+   var u=new SpeechSynthesisUtterance(kalimat.trim());u.lang='id-ID';u.rate=0.95;
+   if(v)u.voice=v;
+   if(i===potong.length-1)u.onend=u.onerror=function(){btn.textContent='🔊 Dengarkan Artikel';stop.style.display='none';};
+   speechSynthesis.speak(u);
+  });
+  var jaga=setInterval(function(){if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume();}else if(!speechSynthesis.speaking){clearInterval(jaga);}},10000);
  };
  stop.onclick=function(){speechSynthesis.cancel();btn.textContent='🔊 Dengarkan Artikel';stop.style.display='none';};
 })();
