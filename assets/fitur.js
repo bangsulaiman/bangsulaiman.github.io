@@ -54,22 +54,35 @@ if(art){
 (function(){
  var art=document.querySelector('.page-article'); if(!art||!window.speechSynthesis)return;
  var box=document.createElement('div');box.className='tts-box';
- box.innerHTML='<button type="button" class="tts-btn">🔊 Dengarkan Artikel</button> <button type="button" class="tts-stop" style="display:none">⏹ Berhenti</button>';
+ box.innerHTML='<div class="tts-judul">🎧 Dengarkan Suara Teks Artikel Ini</div><div class="tts-kontrol"><button type="button" class="tts-btn">▶ Dengarkan</button><button type="button" class="tts-jeda" disabled>⏸ Jeda</button><button type="button" class="tts-stop" disabled>⏹ Berhenti</button><label class="tts-label">Kecepatan <select class="tts-kecepatan"><option value="0.8">Lambat</option><option value="0.95" selected>Normal</option><option value="1.15">Cepat</option></select></label></div><div class="tts-status">Klik Dengarkan untuk membacakan artikel ini dengan suara.</div>';
  var h1=art.querySelector('h1'); if(h1)h1.after(box);
- var btn=box.querySelector('.tts-btn'),stop=box.querySelector('.tts-stop');
+ var btn=box.querySelector('.tts-btn'),jeda=box.querySelector('.tts-jeda'),stop=box.querySelector('.tts-stop'),status=box.querySelector('.tts-status'),kecepatan=box.querySelector('.tts-kecepatan');
+ var potong=[],idx=0,berjalan=false;
+ function selesai(){berjalan=false;btn.disabled=false;jeda.disabled=true;stop.disabled=true;jeda.textContent='⏸ Jeda';status.textContent='Klik Dengarkan untuk membacakan artikel ini dengan suara.';}
+ function baca(){
+  if(idx>=potong.length){selesai();return;}
+  var suara=speechSynthesis.getVoices();
+  var v=suara.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('id')===0;})[0]||suara[0];
+  var u=new SpeechSynthesisUtterance(potong[idx]);u.lang=v?v.lang:'id-ID';u.rate=parseFloat(kecepatan.value);u.volume=1;
+  if(v)u.voice=v;
+  status.textContent='Sedang membacakan artikel… bagian '+(idx+1)+' dari '+potong.length+'.';
+  u.onend=function(){if(berjalan){idx++;baca();}};
+  u.onerror=function(){if(berjalan){idx++;baca();}};
+  speechSynthesis.speak(u);
+ }
  btn.onclick=function(){
-  speechSynthesis.cancel();
+  speechSynthesis.cancel();speechSynthesis.resume();
   var teks=[].slice.call(art.querySelectorAll('h1,h2,p')).map(function(e){return e.textContent.trim();}).filter(Boolean).join('. ');
-  var potong=teks.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[teks];
-  var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('id')===0;})[0];
-  btn.textContent='🔊 Sedang Membaca…';stop.style.display='';
-  potong.forEach(function(kalimat,i){
-   var u=new SpeechSynthesisUtterance(kalimat.trim());u.lang='id-ID';u.rate=0.95;
-   if(v)u.voice=v;
-   if(i===potong.length-1)u.onend=u.onerror=function(){btn.textContent='🔊 Dengarkan Artikel';stop.style.display='none';};
-   speechSynthesis.speak(u);
-  });
-  var jaga=setInterval(function(){if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume();}else if(!speechSynthesis.speaking){clearInterval(jaga);}},10000);
+  var kalimat=teks.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[teks];
+  potong=[];kalimat.forEach(function(k){k=k.trim();while(k.length>180){var p=k.lastIndexOf(' ',180);if(p<60)p=180;potong.push(k.slice(0,p));k=k.slice(p).trim();}if(k)potong.push(k);});
+  idx=0;berjalan=true;btn.disabled=true;jeda.disabled=false;stop.disabled=false;
+  if(speechSynthesis.getVoices().length)baca();
+  else{speechSynthesis.onvoiceschanged=function(){speechSynthesis.onvoiceschanged=null;baca();};setTimeout(function(){if(berjalan&&!speechSynthesis.speaking)baca();},800);}
  };
- stop.onclick=function(){speechSynthesis.cancel();btn.textContent='🔊 Dengarkan Artikel';stop.style.display='none';};
+ jeda.onclick=function(){
+  if(speechSynthesis.paused){speechSynthesis.resume();jeda.textContent='⏸ Jeda';status.textContent='Sedang membacakan artikel… bagian '+(idx+1)+' dari '+potong.length+'.';}
+  else{speechSynthesis.pause();jeda.textContent='▶ Lanjut';status.textContent='Pembacaan dijeda.';}
+ };
+ stop.onclick=function(){berjalan=false;speechSynthesis.cancel();selesai();};
 })();
+(function(){var s=document.createElement('script');s.src='https://cdn.counter.dev/script.js';s.setAttribute('data-id','ef09d53d-49b3-4cf9-92a8-98878748d939');s.setAttribute('data-utcoffset','7');document.head.appendChild(s);})();
